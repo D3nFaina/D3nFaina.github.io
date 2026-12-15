@@ -3,19 +3,33 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { sideProjects } from '../data/projects';
 import { profile } from '../data/profile';
+import { datasets } from '../data/datasets';
 const groups = [
-  { kind: 'lab', title: 'Lab software', sub: 'Code that runs experiments and turns shots into physics.' },
+  { kind: 'lab', title: 'Research software', sub: 'Code that plans experiments, runs instruments and turns shots into physics.' },
   { kind: 'app', title: 'Apps & tools', sub: 'Things I built for fun or for myself.' },
   { kind: 'script', title: 'Python scripts', sub: 'Small, useful, occasionally catastrophic.' },
 ] as const;
 ---
-<Base title="Projects" description="Side projects, lab software and code.">
+<Base title="Datasets & code" description="Open datasets with DOIs, research software for X-ray free-electron-laser experiments, and side projects by Danny Fainozzi.">
   <header class="container page-head">
-    <span class="eyebrow">Code & side projects</span>
-    <h1>Things I've built</h1>
-    <p>Instrument control, data pipelines, and side projects. Most of it lives on <a href={profile.links.github}>GitHub</a>.</p>
+    <span class="eyebrow">Datasets & code</span>
+    <h1>Open data and things I've built</h1>
+    <p>Datasets with a DOI, instrument control and analysis software for free-electron-laser experiments, and side projects. The code is open on <a href={profile.links.github}>GitHub</a>.</p>
   </header>
   <div class="container">
+    <section class="grp">
+      <div class="gh reveal"><h2>Open data</h2><p>Datasets and supplementary material from my papers, each with a citable DOI.</p></div>
+      <ul class="data">
+        {datasets.map((d) => (
+          <li class="ds card reveal">
+            <div class="meta"><span class="chip">{d.kind}</span><span>{d.repository} · {d.year}</span></div>
+            <a class="dt" href={`https://doi.org/${d.doi}`} target="_blank" rel="noopener">{d.title}</a>
+            <p>{d.blurb}</p>
+            <a class="doi" href={`https://doi.org/${d.doi}`} target="_blank" rel="noopener">doi:{d.doi} <Icon name="external" size={14} /></a>
+          </li>
+        ))}
+      </ul>
+    </section>
     {groups.map((g) => {
       const items = sideProjects.filter((p) => p.kind === g.kind);
       if (items.length === 0) return null;
@@ -46,6 +60,13 @@ const groups = [
 </Base>
 <style>
   .grp { margin-bottom: 56px; }
+  .data { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .ds { padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .ds .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--ink-mute); font-size: 14px; }
+  .ds .dt { font-size: 19px; font-weight: 600; color: var(--ink); }
+  .ds .dt:hover { color: var(--accent); }
+  .ds p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+  .doi { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 14px; font-family: var(--font-mono, ui-monospace, monospace); word-break: break-all; }
   .gh { margin-bottom: 20px; }
   .gh h2 { font-size: clamp(26px, 3vw, 34px); }
   .gh p { color: var(--ink-mute); margin: 6px 0 0; }

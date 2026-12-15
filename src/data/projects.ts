@@ -13,6 +13,24 @@ export type SideProject = {
 
 export const sideProjects: SideProject[] = [
   {
+    title: 'SD-XTG beam-path simulator',
+    blurb:
+      'Plans self-diffraction X-ray transient grating experiments: a ray model of the path from the KB mirrors through beamstop, grating and slit to the sample and CCD, checked against a Fresnel wave-optics propagator. A Streamlit app shows beam sizes, overlaps and correlation scans, with a 3D view of the setup.',
+    tags: ['Python', 'Streamlit', 'Plotly', 'X-ray optics'],
+    kind: 'lab',
+    url: 'https://github.com/D3nFaina/xtg_and_sdxtg-simulator',
+    linkLabel: 'GitHub',
+  },
+  {
+    title: 'XTG @ European XFEL MID analysis GUI',
+    blurb:
+      'Scan-by-scan analysis of X-ray transient grating data at the MID instrument of the European XFEL: Jungfrau and AGIPD detectors with movable ROIs, pump and probe spectrometers, XGM normalisation and shot cleaning, with a simulated backend for testing before the beamtime.',
+    tags: ['Python', 'PyQt5', 'pyqtgraph', 'extra_data', 'XFEL data'],
+    kind: 'lab',
+    url: 'https://github.com/D3nFaina/xtg_mid_gui',
+    linkLabel: 'GitHub',
+  },
+  {
     title: 'TIMER GUI',
     blurb:
       'The analysis software for the EIS-TIMER transient-grating beamline at FERMI. One window replaces the MATLAB scan script, the pump-timing script and the fitting notebook: same numbers, plus propagated error bars, live shot statistics, an automatic ROI finder for pump timing, and 1 to 3 frequency fits of the acoustic response.',
@@ -45,6 +63,15 @@ export const sideProjects: SideProject[] = [
     tags: ['Python', 'Optics', 'Simulation'],
     kind: 'script',
     url: 'https://github.com/D3nFaina/DataAnalysis',
+    linkLabel: 'GitHub',
+  },
+  {
+    title: 'Sound Geolocator',
+    blurb:
+      'Finds where a recording was made from the Doppler curves of aircraft flying overhead, matched against public ADS-B flight tracks. An open implementation of an idea by colsto, with every step and equation documented.',
+    tags: ['Python', 'Signal processing', 'ADS-B'],
+    kind: 'app',
+    url: 'https://github.com/D3nFaina/sound-geolocator',
     linkLabel: 'GitHub',
   },
   {
