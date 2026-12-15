@@ -14,6 +14,18 @@ export const profile = {
     'I am a postdoctoral researcher in the group of Prof. Andrea Cannizzo at the University of Bern. My work centres on four-wave mixing with extreme-ultraviolet and X-ray free-electron lasers, in particular transient gratings: two pulses interfere inside a sample, write a nanoscale pattern of excitation, and a third pulse reads out how that pattern evolves.',
     'Over more than ten years I have proposed, built and run experiments at FERMI, SwissFEL, the European XFEL, SACLA and LCLS, and I write and share the analysis code that turns those shots into physics.',
   ],
+  // Topics for search engines (schema.org knowsAbout).
+  keywords: [
+    'Transient grating spectroscopy',
+    'Four-wave mixing',
+    'Extreme ultraviolet (EUV) spectroscopy',
+    'X-ray free-electron lasers',
+    'Ultrafast X-ray science',
+    'Nanoscale thermal transport',
+    'Coherent phonons',
+    'Spin waves',
+    'Nonlinear X-ray optics',
+  ],
   email: 'danny.fainozzi@gmail.com',
   links: {
     github: 'https://github.com/D3nFaina',

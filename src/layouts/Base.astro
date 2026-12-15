@@ -11,7 +11,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
   { href: '/research', label: 'Research' },
   { href: '/publications', label: 'Publications' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/projects', label: 'Data & code' },
   { href: '/cv', label: 'CV' },
   { href: '/interests', label: 'Interests' },
   { href: '/travels', label: 'Travels' },
@@ -19,6 +19,45 @@ const nav = [
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
+const ogImage = new URL(profile.photo, Astro.site).href;
+const [givenName, ...rest] = profile.name.split(' ');
+const familyName = rest.join(' ');
+// schema.org Person: lets Google tie this site, ORCID, Scholar and GitHub to one person.
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).href,
+  name: profile.name,
+  givenName,
+  familyName,
+  honorificPrefix: 'Dr.',
+  jobTitle: 'Postdoctoral Researcher in ultrafast X-ray science',
+  description: profile.pitch,
+  image: ogImage,
+  url: Astro.site?.href,
+  email: `mailto:${profile.email}`,
+  worksFor: {
+    '@type': 'CollegeOrUniversity',
+    name: 'University of Bern',
+    department: { '@type': 'Organization', name: 'Institute of Applied Physics' },
+    url: 'https://www.unibe.ch',
+  },
+  address: { '@type': 'PostalAddress', addressLocality: 'Bern', addressCountry: 'CH' },
+  knowsAbout: profile.keywords,
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'ORCID',
+    value: profile.links.orcid.replace('https://orcid.org/', ''),
+  },
+  sameAs: [profile.links.orcid, profile.links.scholar, profile.links.github, profile.links.linkedin].filter(Boolean),
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    { '@type': 'WebSite', '@id': new URL('/#website', Astro.site).href, url: Astro.site?.href, name: profile.title, author: { '@id': person['@id'] } },
+    ...(path === '/' ? [{ '@type': 'ProfilePage', url: canonical.href, mainEntity: { '@id': person['@id'] } }] : []),
+  ],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -29,20 +68,26 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="me" href={profile.links.orcid} />
+    <link rel="me" href={profile.links.github} />
+    <meta property="og:site_name" content={profile.title} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={path === '/' ? 'profile' : 'website'} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`Portrait of ${profile.name}`} />
+    <meta property="og:locale" content="en_GB" />
+    {path === '/' && <meta property="profile:first_name" content={givenName} />}
+    {path === '/' && <meta property="profile:last_name" content={familyName} />}
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: profile.name,
-      jobTitle: profile.role,
-      affiliation: { '@type': 'Organization', name: profile.affiliation },
-      url: Astro.site,
-      sameAs: Object.values(profile.links).filter(Boolean),
-    })} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       (() => {
         let t;
